@@ -2,7 +2,7 @@
 
 <img src="assets/rustune.png" width="112" alt="Rustune logo">
 
-Rustune is a desktop player for the music files you already have. Drop in a folder, make a playlist, and give the player your own look with custom colors or a background image.
+Rustune is a super lightweight local desktop music player built entirely on Rust.
 
 ## Download
 
