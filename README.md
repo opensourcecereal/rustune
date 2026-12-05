@@ -4,14 +4,18 @@
 
 Rustune is a super lightweight local desktop music player fully built on Rust
 
-## Download
+## Download Rustune
 
-Rustune v0.1.0 is a preview tested on **Windows x64** and **Arch Linux x86_64**. [Get Rustune v0.1.0](https://github.com/opensourcecereal/rustune/releases/tag/v0.1.0)
+- **Windows x64** — Download the `.zip`, extract it, and open `Rustune.exe`.
+- **Arch Linux x86_64 (portable)** — Download the `.tar.gz`, extract it, and run `./rustune` from the extracted `Rustune` folder.
 
-- **Windows:** Extract the ZIP and open `Rustune.exe`.
-- **Arch Linux:** Extract the archive, open a terminal in the `Rustune` folder, and run `./rustune`.
+### Install on Arch from the terminal
 
+```bash
+sudo pacman -U https://github.com/opensourcecereal/rustune/releases/download/v0.1.0/rustune-0.1.0-2-x86_64.pkg.tar.zst
+```
 
+Then open **Rustune** from your app menu.
 
 ## Home
 
