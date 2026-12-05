@@ -34,3 +34,8 @@ Choose a color or use a file from your device as the player’s background.
 - **Video** — MP4, WebM, MKV, MOV, AVI, and M4V. Video backgrounds require FFmpeg.
 
 ![Rustune playing music with a custom background](assets/listentomusic.png)
+
+
+# License
+
+Rustune’s source code is licensed under the MIT License. The license does not grant permission to use the Rustune name or logo to present a fork as the official app.
