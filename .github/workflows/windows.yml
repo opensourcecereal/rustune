@@ -1,0 +1,29 @@
+name: Build Rustune for Windows
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v4
+      - name: Find the Windows shader compiler
+        shell: pwsh
+        run: |
+          $sdk = "${env:ProgramFiles(x86)}\Windows Kits\10\bin"
+          $fxc = Get-ChildItem "$sdk\*\x64\fxc.exe" |
+            Sort-Object { [version]$_.Directory.Parent.Name } -Descending |
+            Select-Object -First 1
+          if (-not $fxc) { throw "Windows SDK shader compiler (fxc.exe) was not found." }
+          "GPUI_FXC_PATH=$($fxc.FullName)" >> $env:GITHUB_ENV
+      - name: Build Rustune
+        run: cargo build --release --locked
+      - name: Prepare the executable
+        run: Copy-Item target/release/mp3-player.exe Rustune.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Rustune-Windows-x64
+          path: Rustune.exe
+          if-no-files-found: error
