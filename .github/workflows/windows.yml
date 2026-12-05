@@ -1,5 +1,9 @@
 name: Build Rustune for Windows
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/windows.yml"
 
 permissions:
   contents: read
